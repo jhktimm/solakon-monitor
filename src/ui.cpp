@@ -236,6 +236,7 @@ void TerminalUI::render_art(const DeviceSnapshot& snap, int refresh_hz) {
     float smart_m = snap.energy.smart_meter_power_w;
     float batt = snap.energy.battery_power_w;
     float soc  = snap.bms.soc;
+    float ac   = snap.energy.ac_active_power_w;
 
     // Title bar
     std::printf("\033[36m%-*s\033[0m\n", screen_width_, "Solakon ONE Monitor - Art Mode");
@@ -250,13 +251,16 @@ void TerminalUI::render_art(const DeviceSnapshot& snap, int refresh_hz) {
     std::printf("%s\n", pv_line.c_str());
 
     // Line 2: Smart Meter / Grid flow
-    std::string sm_line;
-    if (smart_m > 100)
-        sm_line = "NETZ -> +" + format_power(smart_m) + " -> SM";
-    else if (smart_m < -100)
-        sm_line = "SM -> +" + format_power(-smart_m) + " -> NETZ";
+    std::string sm_line, ac_add;
+    if (smart_m > 0)
+        sm_line = "NETZ -> " + format_power(smart_m) + " -> HAUS ";
+    else if (smart_m < 0)
+        sm_line = "NETZ <- " + format_power(smart_m) + " <- HAUS ";
     else
-        sm_line = "NETZ --- 0W ---";
+        sm_line = "NETZ --- 0W --- HAUS ";
+    ac_add = " <- " + format_power(ac) + " Solakon One ->               ";
+    sm_line = sm_line + ac_add;
+
     int pad2 = (screen_width_ - static_cast<int>(sm_line.size())) / 2;
     if (pad2 < 0) pad2 = 0;
     std::printf("%*s", pad2, "");

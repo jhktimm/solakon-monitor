@@ -21,6 +21,7 @@ sources = [
   'src/modbus_client.cpp',
   'src/solakon_device.cpp',
   'src/ui.cpp',
+  #  'src/ui_art_new.cpp',
   'src/http_server.cpp',
   'src/config_loader.cpp',
   'src/network_scanner.cpp',
