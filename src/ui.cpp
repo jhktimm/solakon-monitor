@@ -248,35 +248,44 @@ void TerminalUI::render_art(const DeviceSnapshot& snap, int refresh_hz) {
     print_line(0, "\033[36mSolakon ONE Monitor - Art Mode\033[0m");
 
     std::string pv_line = (pv > 0)
-        ? "PV -> +" + format_power(pv) + " ->"
-        : "PV --- OFF";
+        ? " <- " + format_power(pv) + " PV"
+        : " <- PV --- OFF";
     int pad1 = (screen_width_ - static_cast<int>(pv_line.size())) / 2;
     if (pad1 < 0) pad1 = 0;
-    print_line(pad1, pv_line);
+    //print_line(40, pv_line);
 
     std::string sm_line, ac_add;
     if (smart_m > 0)
-        sm_line = "NETZ -> +" + format_power(smart_m) + " -> HAUS ";
+        sm_line = "NETZ -> " + format_power(smart_m) + " -> HAUS ";
     else if (smart_m < 0)
-        sm_line = "NETZ <- +" + format_power(smart_m) + " <- HAUS ";
+        sm_line = "NETZ <- " + format_power(smart_m) + " <- HAUS ";
     else
         sm_line = "NETZ --- 0W --- HAUS ";
-    ac_add = std::string(" <- ") + "Solakon One " + format_power(ac) + " -> ";
+
+    if (ac > 0)
+    	ac_add = std::string(" <- ") + format_power(ac) + " <- Solakon One";
+    else if (ac < 0 )
+	ac_add = std::string(" -> ") + format_power(ac) + " -> Solakon One";
+    else
+        ac_add = std::string(" -- ") + format_power(ac) + " -- Solakon One";
+
     sm_line = sm_line + ac_add;
     int pad2 = (screen_width_ - static_cast<int>(sm_line.size())) / 2;
+    int pad_uni = static_cast<int>(sm_line.size());
     if (pad2 < 0) pad2 = 0;
-    print_line(pad2, sm_line);
+    print_line(pad_uni, pv_line);
+    print_line(0, sm_line);
 
     std::string batt_line;
     if (batt > 0)
-        batt_line = "BATT [Lade +" + format_power(batt) + "] SOC:" + std::to_string((int)soc) + "%] T:" + std::to_string((int)snap.bms.temperature) + "°C";
+        batt_line = " -> " + format_power(batt) + " -> BATT [Lade SOC:" + std::to_string((int)soc) + "%] T:" + std::to_string((int)snap.bms.temperature) + "°C";
     else if (batt < -5)
-        batt_line = "BATT [Entl +-" + format_power(-batt) + "] SOC:" + std::to_string((int)soc) + "%] T:" + std::to_string((int)snap.bms.temperature) + "°C";
+        batt_line = " <- " + format_power(batt) + " <- BATT [Entl SOC:" + std::to_string((int)soc) + "%] T:" + std::to_string((int)snap.bms.temperature) + "°C";
     else
-        batt_line = "BATT [SOC:" + std::to_string((int)soc) + "%] T:" + std::to_string((int)snap.bms.temperature) + "°C";
+        batt_line = " -- " + format_power(batt) + " -- BATT [     SOC:" + std::to_string((int)soc) + "%] T:" + std::to_string((int)snap.bms.temperature) + "°C";
     int pad3 = (screen_width_ - static_cast<int>(batt_line.size())) / 2;
     if (pad3 < 0) pad3 = 0;
-    print_line(pad3, batt_line);
+    print_line(pad_uni, batt_line);
 
     std::printf("\033[K\033[90m%*s\033[0m\n", screen_width_ - 16, "  [q] Quit");
     std::fflush(stdout);
