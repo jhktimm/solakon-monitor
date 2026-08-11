@@ -82,6 +82,7 @@ struct Config {
     bool help = false;
     bool scan = false;
     bool art = false;
+    bool brief = false;
     std::string config_path = "";
 };
 
@@ -120,6 +121,7 @@ void print_usage(const char* prog) {
     std::printf("  GET /health Health check\n");
 }
 
+
 Config parse_args(int argc, char* argv[]) {
     Config cfg;
     for (int i = 1; i < argc; i++) {
@@ -156,6 +158,7 @@ Config parse_args(int argc, char* argv[]) {
             if (cfg.refresh_hz > 60) cfg.refresh_hz = 60;
         } else if (strcmp(argv[i], "--art") == 0) {
             cfg.art = true;
+            } else if (strcmp(argv[i], "--brief") == 0) {
         } else if (argv[i][0] != '-') {
             cfg.host = argv[i];
         }
@@ -425,6 +428,8 @@ int main(int argc, char* argv[]) {
                     ui.render_json(snap);
                 } else if (cfg.art) {
                     ui.render_art(snap, cfg.refresh_hz);
+                } else if (cfg.brief) {
+                    ui.render_brief(snap);
                 } else {
                     ui.render(snap, cfg.refresh_hz);
                 }

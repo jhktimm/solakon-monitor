@@ -420,4 +420,11 @@ void TerminalUI::draw_footer() {
     std::fflush(stdout);
 }
 
+void TerminalUI::render_brief(const DeviceSnapshot& snap) {
+    std::printf("[H[2J"); // Clear screen
+    // TODO: Implement brief view here!
+    std::printf("Brief mode placeholder.\n");
+    std::fflush(stdout);
+}
+
 } // namespace solakon::ui
