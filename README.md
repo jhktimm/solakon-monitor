@@ -2,6 +2,14 @@
 
 Real-time terminal monitoring for **Solakon ONE** hybrid solar inverters via **Modbus TCP**.
 
+```bash
+Solakon ONE Monitor - Art Mode
+                                             <- 495 W PV
+NETZ -> 2 W -> HAUS  <- 137 W <- Solakon One
+                                             -> 267 W -> BATT [Lade SOC:35%] T:41°C
+```
+
+
 ## Quick Start
 
 ### Find the Solakon ONE IP
