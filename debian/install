@@ -1,1 +1,1 @@
-build/solakon-monitor solakon-monitor
+misc/solakon-monitor.bash etc/bash_completion.d/solakon-monitor

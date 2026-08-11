@@ -2,7 +2,7 @@ Source: solakon-monitor
 Section: net
 Priority: optional
 Maintainer: Jan Timm <jhktimm@gmail.com>
-Build-Depends: debhelper-compat (>= 13), meson (>= 0.63), ninja-build, libfmt-dev
+Build-Depends: debhelper-compat (= 13), meson (>= 0.63), ninja-build, libfmt-dev
 Standards-Version: 4.6.2
 Rules-Requires-Root: no
 

@@ -1,4 +1,5 @@
 .PHONY: all build clean test package run run-once docs docs-clean
+
 include Makefile.nice
 
 ### Build
@@ -59,4 +60,4 @@ coverage-clean: ## Clean coverage data
 ### Clean
 
 clean-all: clean docs-clean coverage-clean ## Cleans everthing.
-	@echo All cleaned up.	
+	@echo All cleaned up.

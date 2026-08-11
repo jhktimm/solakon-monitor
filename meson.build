@@ -21,7 +21,7 @@ sources = [
   'src/modbus_client.cpp',
   'src/solakon_device.cpp',
   'src/ui.cpp',
-  #  'src/ui_art_new.cpp',
+  # 'src/ui_art_new.cpp',
   'src/http_server.cpp',
   'src/config_loader.cpp',
   'src/network_scanner.cpp',
@@ -33,9 +33,7 @@ executable(
   sources,
   include_directories: inc,
   dependencies: deps,
-  install: false,
-  c_args: ['-std=c++20', '-Wall', '-Wextra', '-O2'],
-  cpp_args: ['-std=c++20', '-Wall', '-Wextra', '-O2'],
+  install: true,
 )
 
 # Test executable
@@ -51,9 +49,7 @@ test_exe = executable(
   'src/ui.cpp',
   include_directories: inc,
   dependencies: [catch2_dep],
-  c_args: ['-std=c++20', '-Wall', '-Wextra', '-O0', '-g', '-fprofile-arcs', '-ftest-coverage'],
-  cpp_args: ['-std=c++20', '-Wall', '-Wextra', '-O0', '-g', '-fprofile-arcs', '-ftest-coverage'],
-  link_args: ['-fprofile-arcs', '-ftest-coverage'],
+  build_by_default: false,
 )
 
 test('solakon-monitor_test', test_exe)
