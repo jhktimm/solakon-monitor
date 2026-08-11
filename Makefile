@@ -12,6 +12,7 @@ clean: ## Clean build artifacts
 	@rm -rf build
 	@mkdir -p build
 	@cd build && meson .. 2>/dev/null || true
+	@make -f debian/rules clean
 
 ### Test
 
